@@ -1,0 +1,59 @@
+{
+	"name": "@dafuga/sentinel",
+	"version": "0.1.0",
+	"private": false,
+	"description": "A guided local CLI for software vulnerability discovery and evidence-backed security audits.",
+	"license": "BSD-3-Clause",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/dafuga/sentinel.git"
+	},
+	"bugs": {
+		"url": "https://github.com/dafuga/sentinel/issues"
+	},
+	"homepage": "https://github.com/dafuga/sentinel#readme",
+	"type": "module",
+	"files": [
+		"dist/**/*.js",
+		"dist/**/*.d.ts",
+		"!dist/**/*.test.js",
+		"!dist/**/*.test.d.ts",
+		"!dist/cli/cliTestHelpers.js",
+		"!dist/cli/cliTestHelpers.d.ts"
+	],
+	"publishConfig": {
+		"access": "public",
+		"registry": "https://registry.npmjs.org/"
+	},
+	"harness": {
+		"kind": "lib"
+	},
+	"bin": {
+		"sentinel": "dist/index.js"
+	},
+	"scripts": {
+		"prepack": "npm run build",
+		"clean": "rm -rf dist",
+		"build": "npm run clean && tsc",
+		"check": "tsc --noEmit",
+		"format:check": "prettier --check .",
+		"format": "prettier --write .",
+		"audit": "harness audit . --profile lib",
+		"test": "npm run test:unit && npm run test:e2e",
+		"test:unit": "tsc && node --test dist/lib/store.test.js dist/lib/scan.test.js dist/lib/report.test.js",
+		"test:e2e": "tsc && node --test dist/cli/cli*.test.js",
+		"verify": "npm run format:check && npm run check && npm run test && npm run build && npm run audit"
+	},
+	"engines": {
+		"node": ">=20.0.0"
+	},
+	"dependencies": {
+		"commander": "^12.1.0"
+	},
+	"devDependencies": {
+		"@danfugere/harness": "file:../harness",
+		"@types/node": "^20.12.12",
+		"prettier": "^3.8.3",
+		"typescript": "^5.4.5"
+	}
+}
